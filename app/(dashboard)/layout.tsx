@@ -1,0 +1,19 @@
+import Sidebar from '@/components/layout/Sidebar'
+import Header from '@/components/layout/Header'
+import { DataProvider } from '@/lib/DataContext'
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <DataProvider>
+      <div style={{ display: 'flex', minHeight: '100vh' }}>
+        <Sidebar />
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          <Header />
+          <main style={{ flex: 1, padding: '32px', overflowY: 'auto', background: '#FAFAF6' }}>
+            {children}
+          </main>
+        </div>
+      </div>
+    </DataProvider>
+  )
+}
